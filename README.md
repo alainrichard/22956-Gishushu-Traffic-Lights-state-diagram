@@ -1,46 +1,20 @@
-# 22956-Gishushu-Traffic-Lights-state-diagram
-state diagram Gishushu Traffic Lights State Machine
---------------------------------------------------
+# Gishushu Traffic Lights State Machine
 
-Specification (Narration)
-------------------------
+A coursework model of a timed traffic signal at an intersection. It describes vehicle permissions, pedestrian signals, and the transition that follows each phase.
 
-The Gishushu Traffic Lights system is designed to control vehicle and pedestrian traffic at intersections, ensuring safety and efficiency. The system operates in a cyclical manner through three primary states: Green, Yellow, and Red.
+## Signal states
 
-Green Light: Cars can go.
+| State | Duration | Vehicle and pedestrian behavior | Next state |
+| --- | --- | --- | --- |
+| Green | 30–60 seconds | Vehicles may proceed. Pedestrians wait. | Yellow |
+| Yellow | 3–5 seconds | Drivers prepare to stop. Vehicles too close to stop may continue. | Red |
+| Red | 30–60 seconds | Vehicles stop. The pedestrian signal may allow crossing. | Green |
 
-Yellow Light: Cars should prepare to stop.
+Each transition occurs when the current phase timer expires.
 
-Red Light: Cars must stop.
-
- States and Their Function
- -------------------------
-
-Green Light State
------------------
-
-Duration: 30 to 60 seconds.
-
-Action: Vehicles are allowed to proceed through the intersection while pedestrian signals remain red, indicating that pedestrians should not cross.
-
-Transition: When the timer expires, the system transitions to the Yellow state.
-
-
-Yellow Light State:
-------------------
-
-Duration: 3 to 5 seconds.
-
-Action: This state signals drivers to prepare to stop. Vehicles that are too close to the intersection may continue through the light.
-
-Transition: The system transitions to the Red state when the timer for the Yellow light expires.
-
-
-Red Light State:
-----------------
-
-Duration: 30 to 60 seconds.
-
-Action: Vehicles must stop at the red light. Pedestrian signals may turn green, allowing pedestrians to cross safely.
-
-Transition: The system transitions back to the Green state when the red light duration expires.
+```mermaid
+stateDiagram-v2
+    Green --> Yellow: timer expires
+    Yellow --> Red: timer expires
+    Red --> Green: timer expires
+```
